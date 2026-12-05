@@ -11,7 +11,8 @@ import (
 )
 
 func isTelemetryAddress(c crossfire.Endpoint) bool {
-	return c == crossfire.HandsetEndpoint || c == crossfire.ModuleEndpoint
+	return c == crossfire.HandsetEndpoint || c == crossfire.ModuleEndpoint ||
+		c == crossfire.FlightControllerEndpoint // 0xC8: CRSF serial sync byte used by ELRS 4.x
 }
 
 func BarometerAltitude(data []byte) float32 {
