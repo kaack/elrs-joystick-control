@@ -184,6 +184,11 @@ func Unmarshal(data []byte) (TelemType, error) {
 	fAddr := crossfire.Endpoint(data[0])
 	fType := crossfire.FrameType(data[2])
 
+	// ELRS 4.x sends handset frames with the CRSF sync byte (0xC8)
+	if fAddr == crossfire.FlightControllerEndpoint {
+		fAddr = crossfire.HandsetEndpoint
+	}
+
 	if fAddr == crossfire.HandsetEndpoint && fType == crossfire.StatusFrame {
 		frame := StatusExtFrame{RawData: data}
 		return &frame, nil
